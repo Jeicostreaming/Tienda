@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jeico-cache-1798309497152';
+const CACHE_NAME = 'jeico-cache-1798411757172';
 const urlsToCache = [
   './',
   './index.html',
