@@ -24,8 +24,7 @@
           document.documentElement.classList.remove('dw-guest');
           var lastSec = localStorage.getItem('dw_last_section') || 'inicio';
           document.documentElement.setAttribute('data-target-sec', lastSec);
-          var s = localStorage.getItem('dw_temporada') || 'navidad';
-          document.documentElement.classList.add('season-' + s);
+          document.documentElement.classList.remove('season-navidad', 'season-halloween');
         } else {
           document.documentElement.classList.add('dw-guest');
           document.documentElement.classList.remove('dw-authed');
@@ -169,7 +168,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Jolly+Lodger&family=Nosifer&family=Righteous&family=Syne:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Syne:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -195,16 +194,14 @@
   </script>
   </head>
 
-<body class="season-navidad dark-mode">
+<body class="dark-mode">
   <script>
     (function() {
       try {
-        var t = localStorage.getItem('dw_temporada_activa') || 'navidad';
-        if (t === 'halloween') t = 'navidad';
-        if (t !== 'default') {
-          document.documentElement.classList.add('season-' + t);
-          document.body.classList.add('season-' + t);
-        }
+        localStorage.setItem('dw_temporada_activa', 'default');
+        localStorage.setItem('dw_temporada', 'default');
+        document.documentElement.classList.remove('season-navidad', 'season-halloween', 'season-primavera');
+        document.body.classList.remove('season-navidad', 'season-halloween', 'season-primavera');
         var theme = localStorage.getItem('dw_theme');
         if (theme === 'light') {
           document.documentElement.classList.remove('dark-mode');
@@ -229,14 +226,10 @@
 
     <div class="login-box" id="login-box-main" style="position: relative; z-index: 5;">
       <div style="text-align: center; margin-bottom: 12px;">
-          <h1 style="font-family: 'Syne', sans-serif; font-size: 2.3rem; font-weight: 800; color: #ffffff; line-height: 1; letter-spacing: -1px; margin: 0; text-transform: uppercase; text-shadow: 0 0 25px rgba(239, 68, 68, 0.35);">
+          <h1 style="font-family: 'Syne', sans-serif; font-size: 2.3rem; font-weight: 800; color: #ffffff; line-height: 1; letter-spacing: -1px; margin: 0; text-transform: uppercase; text-shadow: 0 0 25px rgba(124, 58, 237, 0.38);">
               Jeico<br>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 400; letter-spacing: 6px; color: #fbbf24; display: block; margin-top: 4px; text-shadow: 0 0 12px #fbbf24;">STREAMING</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 400; letter-spacing: 6px; color: #a78bfa; display: block; margin-top: 4px; text-shadow: 0 0 12px rgba(167, 139, 250, 0.55);">STREAMING</span>
           </h1>
-          <button type="button" id="btn-login-halloween-sound" class="login-halloween-audio-btn" onclick="window.toggleLoginHalloweenMusic(this)" title="Escuchar melodía navideña">
-            <span class="material-icons-round" style="font-size: 15px;">notifications_active</span>
-            <span>Jingle Bells 🔔</span>
-          </button>
       </div>
       <form id="login-form">
 
@@ -796,11 +789,6 @@
         <div class="top-header-spacer"></div>
 
         <div class="top-header-controls">
-          <!-- Toggle Halloween / Temporada -->
-          <button class="btn-halloween-pill active" id="btn-toggle-halloween" onclick="toggleHalloweenMode()" title="Activar/Desactivar temática Navideña">
-            <span>🎄</span> <span id="halloween-text">Navidad: ON</span>
-          </button>
-
           <!-- Botón Silenciar / Activar Sonido de Compra -->
           <button class="btn-mode-toggle-pill" id="btn-sound-toggle" onclick="toggleSoundMode()" title="Silenciar / Activar efectos de sonido">
             <span class="material-icons-round" id="sound-toggle-icon">volume_up</span>
@@ -817,7 +805,7 @@
       <!-- 📢 BANNER DE NOTIFICACIÓN GLOBAL -->
       <div id="banner-notificacion-global" class="banner-notificacion-global" style="display:none;"></div>
 
-      <div id="sec-inicio" class="bento-inicio-section season-navidad">
+      <div id="sec-inicio" class="bento-inicio-section">
 
         <div class="bento-grid">
 
@@ -837,7 +825,7 @@
 
                 <div id="version-badge" class="hero-version-link" onclick="abrirModalUpdates()" title="Ver historial de actualizaciones">
                   <span class="material-icons-round" style="font-size:14px; color:var(--accent);">verified</span>
-                  <span id="badge-v-num">V.2.8.4</span> • <span id="badge-v-date">ACTUALIZADO</span>
+                  <span id="badge-v-num">V.2.9.2</span> • <span id="badge-v-date">ACTUALIZADO</span>
                 </div>
               </div>
 
@@ -1886,7 +1874,7 @@
       }
   </script>
 
-  <script src="app.min.js?v=1798411757172"></script>
+  <script src="app.min.js?v=1798902705546"></script>
 </body>
 
 </html>
